@@ -1,17 +1,19 @@
 <?php
+    include("menu.html");
 
-include("menu.html");
+    $codigo = $_POST['codigo'];
+    $nome = $_POST['nome'];
+    $telefone = $_POST['telefone'];
+    $email = $_POST['email'];
+    $idade = $_POST['idade'];
+    $estado_natal = $_POST['estado_natal'];
 
-$codigo = $_POST['codigo'];
-$nome = $_POST['nome'];
-$telefone = $_POST['telefone'];
-$email = $_POST['email'];
+    $link = mysqli_connect("localhost", "root", "udesc", "agenda", 3306);
 
-$link = mysqli_connect("localhost", "root", "udesc", "agenda");
+    $query = "UPDATE agenda SET nome='$nome', telefone='$telefone', email='$email', idade='$idade', estado_natal='$estado_natal' WHERE coda='$codigo'";
 
-$query = "UPDATE agenda SET nome='$nome', telefone='$telefone', email='$email' WHERE coda='$codigo'";
-echo "UPDATE: $query<br><hr>";
-mysqli_query($link, $query);
-mysqli_close($link);
-			
+    echo "UPDATE: $query<br><hr>";
+
+    mysqli_query($link, $query);
+    mysqli_close($link);		
 ?>

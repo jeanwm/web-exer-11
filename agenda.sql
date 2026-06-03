@@ -7,5 +7,7 @@ create table agenda (
 	nome varchar(50) not null,
 	telefone varchar(18) not null,
 	email varchar(40) not null,
-	primary key (coda));
-
+	idade int not null,
+	estado_natal varchar(2) not null,
+	primary key (coda)
+);

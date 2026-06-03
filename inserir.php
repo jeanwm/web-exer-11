@@ -1,17 +1,17 @@
 <?php
+    include("menu.html");
 
-include("menu.html");
+    $nome = $_POST['nome'];
+    $telefone = $_POST['telefone'];
+    $email = $_POST['email'];
+    $idade = $_POST['idade'];
+    $estado_natal = $_POST['estado_natal'];
 
-$nome = $_POST['nome'];
-$telefone = $_POST['telefone'];
-$email = $_POST['email'];
+    $link = mysqli_connect("localhost", "root", "udesc", "agenda", 3306);
 
-$link = mysqli_connect("localhost", "root", "udesc", "agenda");
+    $query = "INSERT INTO agenda (nome, telefone, email, idade, estado_natal) VALUES ('$nome', '$telefone', '$email', '$idade', '$estado_natal')";
+    echo "INSERT: $query<br><hr>";
 
-
-$query = "INSERT INTO agenda (nome, telefone, email) VALUES ('$nome', '$telefone', '$email')";
-echo "INSERT: $query<br><hr>";
-mysqli_query($link, $query);
-mysqli_close($link);
-			
+    mysqli_query($link, $query);
+    mysqli_close($link);       
 ?>
